@@ -13,6 +13,25 @@ const PAGE_SIZE = 15;
 const DAY = 86400000;
 const VIEWS = { overview: 'Overview', requests: 'Requests', payments: 'Payments', settings: 'Settings' };
 
+/* Theme */
+
+function applyTheme(theme) {
+  const dark = theme === 'dark';
+  if (dark) document.documentElement.dataset.theme = 'dark';
+  else delete document.documentElement.dataset.theme;
+  try { localStorage.setItem('adminTheme', dark ? 'dark' : 'light'); } catch {}
+  document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+    btn.replaceChildren(icon(dark ? 'sun' : 'moon'), dark ? 'Light mode' : 'Dark mode');
+    btn.setAttribute('aria-pressed', String(dark));
+    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  });
+}
+
+document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+  btn.onclick = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+});
+applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
 /* Session and data */
 
 async function adminApi(action, payload = {}) {
@@ -40,7 +59,7 @@ function signedOut() {
   money = { payments: [], settlements: [] };
   selected.clear();
   for (const dialog of document.querySelectorAll('dialog')) dialog.close();
-  for (const id of ['#rows', '#kpis', '#pay-tiles', '#pay-rows', '#settle-rows', '#money-timeline', '#detail-fields', '#history']) $(id).replaceChildren();
+  for (const id of ['#rows', '#kpis', '#pay-tiles', '#pay-rows', '#money-timeline', '#detail-fields', '#history']) $(id).replaceChildren();
   $('#app').hidden = true;
   $('#login-page').hidden = false;
 }
@@ -344,15 +363,8 @@ function renderPayments() {
     kpi('Awaiting settlement', rupees(sum(payments.filter(p => !p.settlementId), 'net')), 'clock'));
   renderPaymentRows();
 
-  $('#settle-rows').replaceChildren(...(settlements.length ? settlements.map(s => el('tr', {},
-    el('td', {}, day(s.at)), el('td', {}, s.id), el('td', {}, rupees(s.amount)), el('td', {}, rupees(s.fees)),
-    el('td', {}, rupees(s.tax)), el('td', {}, s.utr || '-'),
-    el('td', {}, el('span', { className: `badge settlement-${s.status}` }, s.status))))
-    : [emptyRow(7, 'No settlements yet. Razorpay test mode may not create any.')]));
-
   const events = [
-    ...payments.map(p => ({ at: p.at, text: `${rupees(p.amount)} paid by ${p.name}`, detail: `${p.requestId}, commission ${rupees(p.commission)}` })),
-    ...settlements.map(s => ({ at: s.at, text: `Settlement of ${rupees(s.amount)} ${s.status}`, detail: s.utr ? `UTR ${s.utr}` : s.id }))
+    ...payments.map(p => ({ at: p.at, text: `${rupees(p.amount)} paid by ${p.name}`, detail: `${p.requestId}, commission ${rupees(p.commission)}` }))
   ].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 30);
   $('#money-timeline').replaceChildren(...(events.length
     ? events.map(e => el('li', {}, e.text, el('small', {}, `${when(e.at)}, ${e.detail}`)))

@@ -8,9 +8,15 @@
   <link rel="icon" href="LOGO.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      if (localStorage.getItem('adminTheme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
 </head>
 <body>
   <div class="login-page" id="login-page">
+    <button type="button" class="secondary small theme-toggle" data-theme-toggle aria-label="Switch color theme">Dark mode</button>
     <form id="login" class="card">
       <img src="LOGO.png" alt="InternCircle">
       <h2>Admin sign in</h2>
@@ -40,6 +46,7 @@
     <div class="content">
       <header class="topbar">
         <span class="crumb">Admin console / <b id="crumb"></b></span>
+        <button type="button" class="secondary small theme-toggle" data-theme-toggle aria-label="Switch color theme">Dark mode</button>
         <button type="button" class="secondary small" id="refresh">Refresh</button>
         <button type="button" class="secondary small" id="logout">Sign out</button>
       </header>
@@ -94,15 +101,6 @@
               </table>
             </div>
             <div class="pager" id="pay-pager"></div>
-          </div>
-          <div class="card">
-            <div class="card-head"><div><h2>Settlement history</h2><span class="muted">Transfers to your bank. These cover your whole Razorpay account.</span></div></div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Date</th><th>Settlement ID</th><th>Amount</th><th>Fees</th><th>Tax</th><th>UTR</th><th>Status</th></tr></thead>
-                <tbody id="settle-rows"></tbody>
-              </table>
-            </div>
           </div>
           <div class="card">
             <div class="card-head"><h2>Timeline</h2><span class="muted">Latest 30 money events</span></div>

@@ -5,7 +5,7 @@ Everything is in this one folder.
 | Files | What they are | Where they go |
 |---|---|---|
 | `index.html`, `app.js` | Student portal | Website |
-| `admin.html`, `admin.js` | Admin console | Website |
+| `ic-desk.html`, `admin.js` | Admin console | Website |
 | `style.css`, `common.js`, `config.js`, `LOGO.png` | Shared by both pages | Website |
 | `Code.gs`, `Db.gs`, `Student.gs`, `Payments.gs`, `Admin.gs`, `appsscript.json` | API, payments, emails | Google Apps Script |
 | `server.js`, `fake-google.js`, `backend.test.js` | Local preview and tests | Your computer only |
@@ -32,8 +32,8 @@ Razorpay Dashboard > switch to **Test mode** > Account & Settings > API Keys > g
 
 ## 3. Website
 1. In `config.js`, replace `PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE` with the `/exec` URL.
-2. Upload only these files: `index.html`, `admin.html`, `style.css`, `common.js`, `app.js`, `admin.js`, `config.js`, `LOGO.png`.
-3. Student link: `https://your-site/` - Admin link: `https://your-site/admin.html`
+2. Upload only these files: `index.html`, `ic-desk.html`, `style.css`, `common.js`, `app.js`, `admin.js`, `config.js`, `LOGO.png`.
+3. Student link: `https://your-site/` - Admin link: `https://your-site/ic-desk.html`
 
 ## 4. First sign-in
 Open the admin link and sign in with `ADMIN_PASSWORD`, then go to **Settings**.
@@ -89,7 +89,7 @@ For website changes, upload the changed files again and keep your `/exec` URL in
 ```bash
 node server.js
 ```
-Open http://localhost:8123 (admin: `/admin.html`, password `local-admin-pass`). Nothing real is stored or charged. It starts with a few sample requests; sent emails are listed in the server window.
+Open http://localhost:8123 (admin: `/ic-desk.html`, password `local-admin-pass`). Nothing real is stored or charged. It starts with a few sample requests; sent emails are listed in the server window.
 
 ```bash
 node --test backend.test.js

@@ -6,7 +6,7 @@ const { createBackend } = require('./fake-google');
 
 const backend = createBackend();
 // Only the website files are served; the backend source in this folder stays private.
-const web = new Set(['index.html', 'admin.html', 'style.css', 'common.js', 'app.js', 'admin.js', 'LOGO.png']);
+const web = new Set(['index.html', 'ic-desk.html', 'style.css', 'common.js', 'app.js', 'admin.js', 'LOGO.png']);
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png' };
 
 // Sample paid requests and one settlement, so the admin pages have something to show.

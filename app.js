@@ -310,6 +310,14 @@ $('#track-form').onsubmit = async event => {
   });
 };
 
+// Staff entry: five quick taps on the logo. Not a security measure; the password is.
+let logoTaps = [];
+$('.brand').onclick = event => {
+  event.preventDefault();
+  logoTaps = [...logoTaps.filter(time => Date.now() - time < 3000), Date.now()];
+  if (logoTaps.length >= 5) location.href = 'ic-desk.html';
+};
+
 (async () => {
   showJourney(0);
   $('#next').disabled = true;

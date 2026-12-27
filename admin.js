@@ -420,11 +420,35 @@ $('#login').onsubmit = async event => {
   });
 };
 
-document.querySelectorAll('[data-view]').forEach(tab => { tab.onclick = () => showView(tab.dataset.view); });
+function setMenuOpen(open) {
+  const nav = $('#sidebar-nav');
+  const toggle = $('#menu-toggle');
+  if (!nav || !toggle) return;
+  nav.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  toggle.replaceChildren(icon(open ? 'close' : 'menu'));
+}
+
+const menuToggle = $('#menu-toggle');
+if (menuToggle) {
+  setMenuOpen(false);
+  menuToggle.onclick = () => setMenuOpen(!$('#sidebar-nav').classList.contains('open'));
+}
+
+document.querySelectorAll('[data-view]').forEach(tab => {
+  tab.onclick = () => {
+    showView(tab.dataset.view);
+    setMenuOpen(false);
+  };
+});
 document.querySelectorAll('[data-close]').forEach(button => { button.onclick = () => button.closest('dialog').close(); });
 $('#detail').onclose = clearPreview;
-$('#refresh').onclick = event => busy(event.currentTarget, 'Refreshing...',
-  () => Promise.all([load(), view === 'payments' && loadPayments()]));
+$('#refresh').onclick = event => {
+  setMenuOpen(false);
+  return busy(event.currentTarget, 'Refreshing...',
+    () => Promise.all([load(), view === 'payments' && loadPayments()]));
+};
 $('#export-payments').onclick = () => {
   const cols = ['at', 'requestId', 'name', 'paymentId', 'method', 'amount', 'commission', 'gst', 'refunded', 'net', 'settlementId', 'utr'];
   exportCsv('interncircle-payments.csv', cols, money.payments.map(p => cols.map(c => p[c])));

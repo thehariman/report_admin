@@ -43,7 +43,9 @@ const ICONS = {
   clock: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',
   money: 'M7 5h10M7 9h10M7 5c8 0 8 9 0 9l7 6',
   sun: 'M12 4V2M12 22v-2M4.93 4.93L3.51 3.51M20.49 20.49l-1.42-1.42M4 12H2M22 12h-2M4.93 19.07l-1.42 1.42M20.49 3.51l-1.42 1.42M12 7a5 5 0 100 10 5 5 0 000-10z',
-  moon: 'M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z'
+  moon: 'M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z',
+  menu: 'M4 6h16M4 12h16M4 18h16',
+  close: 'M6 6l12 12M18 6L6 18'
 };
 
 function icon(name) {
@@ -120,3 +122,31 @@ const STATUS_LABELS = {
 const badge = status => el('span', { className: `badge ${status}` }, STATUS_LABELS[status] || status);
 const rupees = amount => `₹${Number(amount).toLocaleString('en-IN')}`;
 const when = iso => new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+/* Seasonal Christmas & New Year theme (set to false to turn off) */
+const FESTIVE_THEME = true;
+if (FESTIVE_THEME) {
+  document.documentElement.classList.add('festive');
+
+  const lights = el('div', { className: 'festive-lights', ariaHidden: 'true' },
+    ...Array.from({ length: 18 }, (_, i) => el('span', { className: `bulb bulb-${i % 4}` })));
+  document.body.prepend(lights);
+
+  const banner = el('div', { className: 'festive-banner', role: 'note' },
+    el('span', {}, '🎄 Merry Christmas & Happy New Year 2027! ✨'),
+    el('button', { type: 'button', className: 'festive-close', ariaLabel: 'Dismiss festive banner' }, '×'));
+  banner.querySelector('.festive-close').onclick = () => banner.remove();
+  document.body.prepend(banner);
+
+  const snow = el('div', { className: 'snowfall', ariaHidden: 'true' },
+    ...Array.from({ length: 22 }, (_, i) => {
+      const flake = el('span', { className: 'flake' }, i % 3 === 0 ? '❄' : '•');
+      flake.style.left = `${(i * 4.7 + (i % 5) * 1.3) % 100}%`;
+      flake.style.fontSize = `${10 + (i % 4) * 4}px`;
+      flake.style.animationDuration = `${7 + (i % 6) * 1.8}s`;
+      flake.style.animationDelay = `${-(i * 0.7)}s`;
+      flake.style.opacity = String(0.35 + (i % 4) * 0.14);
+      return flake;
+    }));
+  document.body.append(snow);
+}

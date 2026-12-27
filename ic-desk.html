@@ -28,13 +28,21 @@
 
   <div class="shell" id="app" hidden>
     <aside class="sidebar">
-      <span class="brand"><img src="LOGO.png" alt="InternCircle"></span>
+      <div class="sidebar-head">
+        <span class="brand"><img src="LOGO.png" alt="InternCircle"></span>
+        <button type="button" class="secondary small menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="sidebar-nav" aria-label="Open menu"></button>
+      </div>
       <p class="side-title">Admin console</p>
-      <nav>
+      <nav id="sidebar-nav">
         <button type="button" class="nav-item" data-view="overview" data-icon="home">Overview</button>
         <button type="button" class="nav-item" data-view="requests" data-icon="list">Requests</button>
         <button type="button" class="nav-item" data-view="payments" data-icon="money">Payments</button>
         <button type="button" class="nav-item" data-view="settings" data-icon="settings">Settings</button>
+        <div class="nav-actions">
+          <button type="button" class="nav-item theme-toggle" data-theme-toggle aria-label="Switch color theme">Dark mode</button>
+          <button type="button" class="nav-item" id="refresh" data-icon="clock">Refresh</button>
+          <button type="button" class="nav-item" id="logout" data-icon="user">Sign out</button>
+        </div>
       </nav>
       <div class="side-card">
         <strong>Data lives in Google</strong>
@@ -46,9 +54,6 @@
     <div class="content">
       <header class="topbar">
         <span class="crumb">Admin console / <b id="crumb"></b></span>
-        <button type="button" class="secondary small theme-toggle" data-theme-toggle aria-label="Switch color theme">Dark mode</button>
-        <button type="button" class="secondary small" id="refresh">Refresh</button>
-        <button type="button" class="secondary small" id="logout">Sign out</button>
       </header>
 
       <main class="wide">

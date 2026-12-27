@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InternCircle - Feedback Letter &amp; OJT Report Request</title>
+  <link rel="icon" href="LOGO.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><img src="LOGO.png" alt="InternCircle"></a>
+      <p class="side-title">Document desk</p>
+      <nav>
+        <button type="button" class="nav-item" id="tab-new" aria-current="page" data-icon="plus">New request</button>
+        <button type="button" class="nav-item" id="tab-track" data-icon="search">Track request</button>
+      </nav>
+      <div class="side-card">
+        <strong>Connecting students with opportunities.</strong>
+        <p>Processing time: <span id="processing">1 Working Day</span></p>
+        <p id="support" hidden>Help: <a></a></p>
+      </div>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <span class="crumb">Student portal / <b id="crumb">New request</b></span>
+        <div class="chip" id="student-chip" hidden>
+          <span class="avatar" id="chip-initials"></span>
+          <span><b id="chip-name"></b><small>Student</small></span>
+        </div>
+      </header>
+
+      <main>
+        <section id="view-new">
+          <div class="card hero" id="hero">
+            <h1 id="greeting">Feedback letter and OJT report</h1>
+            <p>Fill in your details, choose a service, upload your letter and pay online.</p>
+          </div>
+
+          <div class="card"><ol class="journey" id="journey"></ol></div>
+
+          <form id="request-form" novalidate>
+            <div class="card">
+              <fieldset data-step="0">
+                <div class="card-head"><h2>Your details</h2></div>
+                <p class="message notice">The dates on your report are your actual internship dates. We cannot change them.</p>
+                <div class="grid">
+                  <label class="full">Email registered with InternCircle *<input name="email" type="email" required maxlength="150" autocomplete="email" placeholder="you@example.com"></label>
+                  <label>Internship ID *<input name="internshipId" required maxlength="60" placeholder="IC-2026-..."></label>
+                  <label>Full name *<input name="fullName" required maxlength="100" autocomplete="name"></label>
+                  <label class="full">College name *<input name="collegeName" required maxlength="200"></label>
+                  <label>College location (city) *<input name="collegeCity" required maxlength="100"></label>
+                  <label>Department / branch *<input name="department" required maxlength="100"></label>
+                  <label>Current year of study *
+                    <select name="year" required>
+                      <option value="">Select</option>
+                      <option>1st Year</option><option>2nd Year</option><option>3rd Year</option>
+                      <option>4th Year</option><option>5th Year</option><option>Graduated</option>
+                    </select>
+                  </label>
+                  <label>Mobile number *<input name="phone" type="tel" required maxlength="16" pattern="\+?[0-9 \-]{10,16}" autocomplete="tel"></label>
+                  <label class="full">College email ID <small>(optional)</small><input name="collegeEmail" type="email" maxlength="150"></label>
+                </div>
+              </fieldset>
+
+              <fieldset data-step="1" hidden>
+                <div class="card-head"><h2>Which service do you require?</h2><a id="sample-link" target="_blank" rel="noopener">View a sample OJT report</a></div>
+                <div id="services"></div>
+              </fieldset>
+
+              <fieldset data-step="2" hidden>
+                <div class="card-head"><h2>Upload your documents</h2><span class="muted">PDF, Word, JPG or PNG, up to 8 MB each</span></div>
+                <label class="drop" data-icon="upload"><input type="file" name="letter" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"><span><b>Internship feedback letter <span id="letter-required"></span></b><small class="file-name">Click or drop a file here</small></span></label>
+                <label class="drop" data-icon="upload"><input type="file" name="additional" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"><span><b>Additional document (if any)</b><small class="file-name">Click or drop a file here</small></span></label>
+              </fieldset>
+
+              <fieldset data-step="3" hidden>
+                <div class="card-head"><h2>Review and pay</h2></div>
+                <dl id="review"></dl>
+                <p class="message notice">The dates on your report are your actual internship dates. We cannot change them.</p>
+                <label class="option" style="margin-top:20px">
+                  <input type="checkbox" id="confirm">
+                  <span>I have successfully completed my internship through InternCircle and the information above is accurate. I understand that the report dates cannot be changed.</span>
+                </label>
+              </fieldset>
+
+              <p id="form-message" class="message" role="alert" hidden></p>
+              <div class="actions">
+                <button type="button" class="secondary" id="back">Back</button>
+                <button type="submit" id="next" style="margin-left:auto">Continue</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="result" hidden aria-live="polite"></div>
+        </section>
+
+        <section id="view-track" hidden>
+          <form id="track-form" class="card">
+            <div class="card-head"><h2>Track your request</h2></div>
+            <div class="grid">
+              <label>Request ID<input name="requestId" required placeholder="REQ-261227-XXXXXXXX"></label>
+              <label>Email used in the request<input name="email" type="email" required></label>
+            </div>
+            <p id="track-message" class="message" role="alert" hidden></p>
+            <div class="actions"><button type="submit">Check status</button></div>
+          </form>
+          <div id="track-result" class="card" hidden aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

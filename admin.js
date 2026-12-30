@@ -546,3 +546,92 @@ setInterval(() => {
 }, 60000);
 
 if (token) signedIn();
+
+/* Interactive neural network canvas for the login page */
+(function initNeuralBg() {
+  const canvas = $('#neural-bg');
+  const loginPage = $('#login-page');
+  if (!canvas || !loginPage) return;
+  const ctx = canvas.getContext('2d');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 0;
+  let h = 0;
+  const nodes = [];
+  const mouse = { x: -9999, y: -9999 };
+  const COUNT = 52;
+  const LINK_DIST = 140;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  loginPage.addEventListener('pointermove', event => {
+    mouse.x = event.clientX;
+    mouse.y = event.clientY;
+  });
+  loginPage.addEventListener('pointerleave', () => {
+    mouse.x = -9999;
+    mouse.y = -9999;
+  });
+
+  for (let i = 0; i < COUNT; i++) {
+    nodes.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.55,
+      vy: (Math.random() - 0.5) * 0.55,
+      r: 1.4 + Math.random() * 1.8
+    });
+  }
+
+  function frame() {
+    if (!loginPage.hidden) {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      ctx.clearRect(0, 0, w, h);
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        if (!reduced) {
+          a.x += a.vx;
+          a.y += a.vy;
+          if (a.x < 0 || a.x > w) a.vx *= -1;
+          if (a.y < 0 || a.y > h) a.vy *= -1;
+        }
+        // Connect nearby nodes
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < LINK_DIST) {
+            const alpha = (1 - dist / LINK_DIST) * (dark ? 0.42 : 0.28);
+            ctx.strokeStyle = dark ? `rgba(96, 165, 250, ${alpha})` : `rgba(37, 99, 235, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+        // Connect node to cursor for interactive AI feel
+        const mDist = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        if (mDist < LINK_DIST * 1.25) {
+          const alpha = (1 - mDist / (LINK_DIST * 1.25)) * 0.7;
+          ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+        // Draw node glow
+        ctx.fillStyle = dark ? 'rgba(125, 211, 252, 0.85)' : 'rgba(37, 99, 235, 0.75)';
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    if (!reduced) requestAnimationFrame(frame);
+  }
+  frame();
+})();

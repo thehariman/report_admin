@@ -122,31 +122,3 @@ const STATUS_LABELS = {
 const badge = status => el('span', { className: `badge ${status}` }, STATUS_LABELS[status] || status);
 const rupees = amount => `₹${Number(amount).toLocaleString('en-IN')}`;
 const when = iso => new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-
-/* Seasonal Christmas & New Year theme (set to false to turn off) */
-const FESTIVE_THEME = true;
-if (FESTIVE_THEME) {
-  document.documentElement.classList.add('festive');
-
-  const lights = el('div', { className: 'festive-lights', ariaHidden: 'true' },
-    ...Array.from({ length: 18 }, (_, i) => el('span', { className: `bulb bulb-${i % 4}` })));
-  document.body.prepend(lights);
-
-  const banner = el('div', { className: 'festive-banner', role: 'note' },
-    el('span', {}, '🎄 Merry Christmas & Happy New Year 2027! ✨'),
-    el('button', { type: 'button', className: 'festive-close', ariaLabel: 'Dismiss festive banner' }, '×'));
-  banner.querySelector('.festive-close').onclick = () => banner.remove();
-  document.body.prepend(banner);
-
-  const snow = el('div', { className: 'snowfall', ariaHidden: 'true' },
-    ...Array.from({ length: 22 }, (_, i) => {
-      const flake = el('span', { className: 'flake' }, i % 3 === 0 ? '❄' : '•');
-      flake.style.left = `${(i * 4.7 + (i % 5) * 1.3) % 100}%`;
-      flake.style.fontSize = `${10 + (i % 4) * 4}px`;
-      flake.style.animationDuration = `${7 + (i % 6) * 1.8}s`;
-      flake.style.animationDelay = `${-(i * 0.7)}s`;
-      flake.style.opacity = String(0.35 + (i % 4) * 0.14);
-      return flake;
-    }));
-  document.body.append(snow);
-}

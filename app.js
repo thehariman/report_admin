@@ -12,6 +12,12 @@ let step = 0;
 const selectedService = () => config.services.find(s => s.key === new FormData(form).get('service'));
 const showJourney = current => $('#journey').replaceChildren(...journey(STEPS, current));
 
+const noticeModal = $('#notice-modal');
+if (noticeModal) {
+  $('#notice-ok').onclick = () => noticeModal.close();
+  noticeModal.showModal();
+}
+
 function showStep(n) {
   step = n;
   showJourney(n);

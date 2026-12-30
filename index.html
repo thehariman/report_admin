@@ -81,9 +81,10 @@
                 <div class="card-head"><h2>Review and pay</h2></div>
                 <dl id="review"></dl>
                 <p class="message notice">The dates on your report are your actual internship dates. We cannot change them.</p>
+                <p class="message notice" style="margin:12px 0 0"><strong>No refunds:</strong> All payments are completely non-refundable once submitted.</p>
                 <label class="option" style="margin-top:20px">
                   <input type="checkbox" id="confirm">
-                  <span>I have successfully completed my internship through InternCircle and the information above is accurate. I understand that the report dates cannot be changed.</span>
+                  <span>I have successfully completed my internship through InternCircle and the information above is accurate. I understand that the report dates cannot be changed and that this payment is completely non-refundable.</span>
                 </label>
               </fieldset>
 
@@ -113,6 +114,20 @@
       </main>
     </div>
   </div>
+  <dialog class="modal" id="notice-modal" aria-labelledby="notice-title">
+    <div class="dialog-head">
+      <h2 id="notice-title">Important notice</h2>
+    </div>
+    <div class="dialog-body">
+      <p><strong>This service is completely optional.</strong> We are not forcing anyone to buy a sealed feedback letter or OJT report.</p>
+      <p class="muted" style="margin-top:10px">Only if your college or submission specifically requires it, you can raise a request here at your convenience.</p>
+      <p class="message notice" style="margin:14px 0 0"><strong>Avoid scams:</strong> Only make requests and payments on our official domain <strong>reports.interncircle.in</strong>.</p>
+      <div class="actions" style="justify-content:flex-end">
+        <button type="button" id="notice-ok">I understand, continue</button>
+      </div>
+    </div>
+  </dialog>
+
   <script src="config.js"></script>
   <script src="common.js"></script>
   <script src="app.js"></script>

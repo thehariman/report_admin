@@ -16,14 +16,25 @@
 </head>
 <body>
   <div class="login-page" id="login-page">
+    <div class="login-bg" aria-hidden="true">
+      <canvas id="neural-bg"></canvas>
+      <span class="login-orb orb-1"></span>
+      <span class="login-orb orb-2"></span>
+      <span class="login-orb orb-3"></span>
+      <div class="login-grid"></div>
+    </div>
     <button type="button" class="secondary small theme-toggle" data-theme-toggle aria-label="Switch color theme">Dark mode</button>
-    <form id="login" class="card">
-      <img src="LOGO.png" alt="InternCircle">
-      <h2>Admin sign in</h2>
-      <label style="margin-top:14px">Password<input type="password" name="password" required autocomplete="current-password"></label>
-      <p id="login-message" class="message" role="alert" hidden></p>
-      <div class="actions"><button type="submit" style="width:100%">Sign in</button></div>
-    </form>
+    <div class="login-frame">
+      <form id="login" class="card">
+        <img src="LOGO.png" alt="InternCircle">
+        <p class="login-status"><span class="status-dot" aria-hidden="true"></span>Neural Guard active · Encrypted session</p>
+        <h2>Admin <span class="ai-text">Sign in</span></h2>
+        <p class="login-sub">Authenticate to access the InternCircle intelligence desk.</p>
+        <label style="margin-top:16px">Password<input type="password" name="password" required autocomplete="current-password" placeholder="Enter admin password"></label>
+        <p id="login-message" class="message" role="alert" hidden></p>
+        <div class="actions"><button type="submit" class="login-btn">Sign in</button></div>
+      </form>
+    </div>
   </div>
 
   <div class="shell" id="app" hidden>
